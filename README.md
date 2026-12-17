@@ -163,4 +163,4 @@ Issues and pull requests are welcome: new ATS adapters (Workday, SmartRecruiters
 
 ## License
 
-MIT
+MIT - see [LICENSE](LICENSE).
