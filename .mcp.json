@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "pw-apply": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest", "--browser", "chrome", "--user-data-dir", "profiles/apply", "--output-dir", ".playwright-mcp/apply"]
+    },
+    "pw-indeed": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest", "--browser", "chrome", "--user-data-dir", "profiles/indeed", "--output-dir", ".playwright-mcp/indeed"]
+    }
+  }
+}

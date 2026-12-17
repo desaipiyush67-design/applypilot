@@ -1,0 +1,31 @@
+{
+  "name": "Your Name",
+  "contact": "City | +91 90000 00000 | you@example.com | linkedin.com/in/you | github.com/you",
+  "summary": "Software Engineer with 1 year of experience building Python and SQL services.",
+  "summaryTail": "Built REST APIs and data pipelines in Python, taking features from prototype to production.",
+  "skills": [
+    ["Languages", "Python, SQL, JavaScript"],
+    ["Backend", "FastAPI, REST APIs, PostgreSQL"],
+    ["Cloud & DevOps", "Docker, Git, Linux"],
+    ["Spoken Languages", "English"]
+  ],
+  "skillsExtra": {
+    "Backend": ["Redis"]
+  },
+  "selfStudyHidden": [],
+  "experience": [
+    {
+      "title": "Software Engineer",
+      "org": "Example Corp",
+      "dates": "Jan 2025 – Present",
+      "bullets": [
+        "Built a FastAPI service handling 50k requests/day with p95 latency under 120 ms.",
+        "Wrote pytest suites that raised coverage from 40% to 85% and run in CI on every pull request."
+      ]
+    }
+  ],
+  "projects": [
+    ["Project One", "What it does, the tech used and one measurable result."]
+  ],
+  "education": ["B.E. Computer Science, Example College", "CGPA 8.0/10", "2021 – 2025"]
+}

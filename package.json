@@ -1,0 +1,29 @@
+{
+  "name": "applypilot",
+  "version": "1.0.0",
+  "description": "Job-hunt autopilot: tailored resumes, auto-apply on Naukri/LinkedIn/Greenhouse/Lever/Ashby, recruiter emails, inbox tracking, and Claude Code agents that run it all in parallel.",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "setup": "node setup.js",
+    "resume": "node resume/make-resume.js - resume/out/resume.pdf",
+    "tailor": "node resume/tailor.js",
+    "naukri": "node naukri.js",
+    "naukri:dry": "node naukri.js --dry",
+    "scan": "node fast/scan.js",
+    "apply": "node fast/apply.js",
+    "fast": "node fast/run.js",
+    "watch": "node fast/watch.js",
+    "inbox": "node outreach/inbox.js",
+    "coldmail": "node outreach/cold-mail.js",
+    "coldmail:preview": "node outreach/cold-mail.js --preview",
+    "otp": "node outreach/otp.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "imapflow": "^1.0.162",
+    "nodemailer": "^6.9.16",
+    "playwright-core": "^1.48.2"
+  },
+  "engines": { "node": ">=18" }
+}

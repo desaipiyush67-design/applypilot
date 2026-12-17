@@ -1,0 +1,288 @@
+{
+    "note": "Company career sites that scan.js (Greenhouse/Lever/Ashby APIs) cannot read. watch.js opens each url in headless Chrome, reads job links, and reports NEW India entry-level tech postings. Add a site: {name, url, link} where link is a CSS selector for job-title anchors.",
+    "sites": [
+        {
+            "name": "HARMAN",
+            "url": "https://jobsearch.harman.com/en_US/careers/SearchJobs/engineer?listFilterMode=1&jobRecordsPerPage=100",
+            "link": "a[href*=JobDetail]"
+        },
+        {
+            "name": "HARMAN (associate)",
+            "url": "https://jobsearch.harman.com/en_US/careers/SearchJobs/associate?listFilterMode=1&jobRecordsPerPage=100",
+            "link": "a[href*=JobDetail]"
+        },
+        {
+            "name": "Deloitte USI (analyst)",
+            "url": "https://usijobs.deloitte.com/en_US/careersUSI/SearchJobs/analyst?listFilterMode=1&jobRecordsPerPage=100",
+            "link": "a[href*=JobDetail]"
+        },
+        {
+            "name": "Deloitte USI (engineer)",
+            "url": "https://usijobs.deloitte.com/en_US/careersUSI/SearchJobs/engineer?listFilterMode=1&jobRecordsPerPage=100",
+            "link": "a[href*=JobDetail]"
+        },
+        {
+            "name": "Goldman Sachs",
+            "url": "https://higher.gs.com/results?EXPERIENCE_LEVEL=Analyst&LOCATION=Bengaluru|Hyderabad&page=1&sort=POSTED_DATE",
+            "link": "a[href*='/roles/']"
+        },
+        {
+            "name": "Cashfree",
+            "url": "https://careers.kula.ai/cashfree?jobs=true",
+            "link": "a[href*='/cashfree/']"
+        },
+        {
+            "name": "Thales (Bangalore)",
+            "url": "https://careers.thalesgroup.com/global/en/search-results?keywords=Bangalore&sortBy=Most%20recent",
+            "link": "a[href*=/job/]"
+        },
+        {
+            "name": "Ripik.ai",
+            "url": "https://ripiktechnologyprivatelimited.keka.com/careers/"
+        },
+        {
+            "name": "SatSure",
+            "url": "https://satsure.keka.com/careers"
+        },
+        {
+            "name": "Vegapay",
+            "url": "https://vegapay.keka.com/careers"
+        },
+        {
+            "name": "EloElo",
+            "url": "https://eloelo.keka.com/careers"
+        },
+        {
+            "name": "Scimplify",
+            "url": "https://scimplify.keka.com/careers/"
+        },
+        {
+            "name": "Pixxel",
+            "url": "https://pixxel.darwinbox.in/ms/candidate/careers"
+        },
+        {
+            "name": "SwitchOn",
+            "url": "https://joinswitchon.zohorecruit.in/jobs/Careers"
+        },
+        {
+            "name": "Live2.ai",
+            "url": "https://live2.ai/careers"
+        },
+        {
+            "name": "Different",
+            "url": "https://ats.rippling.com/differentai/jobs"
+        },
+        {
+            "name": "Astrobase",
+            "url": "https://astrobase.in/careers"
+        },
+        {
+            "name": "Superleap",
+            "url": "https://superleap.com/careers"
+        },
+        {
+            "name": "Palo Alto Networks",
+            "url": "https://jobs.paloaltonetworks.com/en/search-jobs?k=&l=India",
+            "link": "a[href*=\"/en/job/\"]"
+        },
+        {
+            "name": "Dover (PSG)",
+            "url": "https://dover.wd103.myworkdayjobs.com/Dover?locationsearch=India",
+            "link": "a[data-automation-id=jobTitle]"
+        },
+        {
+            "name": "LimeChat",
+            "url": "https://limechat.notion.site/Careers-at-LimeChat-14014db36db3494f94ea8da604ee3ecb",
+            "link": "a"
+        },
+        {
+            "name": "RevRag AI",
+            "url": "https://revrag.ai/careers",
+            "link": "a[href^=\"/careers/\"]"
+        },
+        {
+            "name": "PICE",
+            "url": "https://career.piceapp.com/",
+            "link": "a"
+        }
+    ],
+    "manual": {
+        "note": "Workday shows a security check to headless browsers (never bypass) and Zepto (Darwinbox) has no links: open these in the pw-apply browser during the daily run.",
+        "sites": [
+            {
+                "name": "BrowserStack",
+                "url": "https://browserstack.wd3.myworkdayjobs.com/External"
+            },
+            {
+                "name": "Target India",
+                "url": "https://target.wd5.myworkdayjobs.com/targetcareers?q=Bangalore"
+            },
+            {
+                "name": "Fidelity",
+                "url": "https://fmr.wd1.myworkdayjobs.com/FidelityCareers?q=India"
+            },
+            {
+                "name": "Baxter",
+                "url": "https://baxter.wd1.myworkdayjobs.com/baxter?q=Bangalore"
+            },
+            {
+                "name": "Zepto",
+                "url": "https://zepto.darwinbox.in/ms/candidatev2/main/careers/allJobs"
+            },
+            {
+                "name": "Philips (test roles)",
+                "url": "https://philips.wd3.myworkdayjobs.com/jobs-and-careers?q=test%20engineer"
+            },
+            {
+                "name": "CommBank India",
+                "url": "https://cba.wd3.myworkdayjobs.com/CommBank_Careers?q=Bangalore"
+            },
+            {
+                "name": "ANZ Bengaluru",
+                "url": "https://careers.anz.com/go/ANZ-Jobs-List/4739210/"
+            },
+            {
+                "name": "Nokia India",
+                "url": "https://jobs.nokia.com/en/sites/CX_1/jobs?location=India&locationId=300000000471085&locationLevel=country&mode=location&sortBy=POSTING_DATES_DESC"
+            },
+            {
+                "name": "cult.fit",
+                "url": "https://careers.cult.fit/cult/jobslist"
+            },
+            {
+                "name": "LeadSquared",
+                "url": "https://leadsquaredhrms.darwinbox.in/ms/candidatev2/main/careers/allJobs"
+            },
+            {
+                "name": "Bhanzu",
+                "url": "https://exploringinfinities.keka.com/careers/"
+            },
+            {
+                "name": "Rupeek",
+                "url": "https://rupeek.com/careers"
+            },
+            {
+                "name": "Fractal Analytics",
+                "url": "https://fractal.ai/careers",
+                "added": "2026-12-10"
+            },
+            {
+                "name": "GE Vernova",
+                "url": "https://careers.gevernova.com/",
+                "added": "2026-12-10"
+            },
+            {
+                "name": "HPE",
+                "url": "https://careers.hpe.com/",
+                "added": "2026-12-10"
+            },
+            {
+                "name": "PwC India",
+                "url": "https://www.pwc.in/careers.html",
+                "added": "2026-12-10"
+            },
+            {
+                "name": "Bosch India",
+                "url": "https://careers.smartrecruiters.com/BoschGroup/india",
+                "added": "2026-12-10"
+            },
+            {
+                "name": "SAP India",
+                "url": "https://jobs.sap.com/",
+                "added": "2026-12-10"
+            },
+            {
+                "name": "Qualcomm India",
+                "url": "https://careers.qualcomm.com/",
+                "added": "2026-12-10"
+            },
+            {
+                "name": "AMD India",
+                "url": "https://careers.amd.com/",
+                "added": "2026-12-10"
+            },
+            {
+                "name": "Tesco Bengaluru",
+                "url": "https://www.tesco-careers.com/",
+                "added": "2026-12-10"
+            },
+            {
+                "name": "Airbus India",
+                "url": "https://ag.wd3.myworkdayjobs.com/Airbus",
+                "added": "2026-12-10"
+            },
+            {
+                "name": "Hevo Data",
+                "url": "https://jobs.lever.co/hevodata"
+            },
+            {
+                "name": "Whatfix",
+                "url": "https://whatfix101.hire.trakstar.com/"
+            },
+            {
+                "name": "Jupiter Money",
+                "url": "https://jupiter.keka.com/careers/"
+            },
+            {
+                "name": "FamApp (FamPay)",
+                "url": "https://jobs.lever.co/fampay"
+            },
+            {
+                "name": "Kaabook (unclear - Khatabook?)",
+                "url": "https://khatabook.com/careers"
+            },
+            {
+                "name": "GlobalFoundries",
+                "url": "https://gf.wd1.myworkdayjobs.com/External"
+            },
+            {
+                "name": "L&T (LTIMindtree/LTTS)",
+                "url": "https://www.ltimindtree.com/careers/"
+            },
+            {
+                "name": "Lowe's India",
+                "url": "https://talent.lowes.com/in/en"
+            },
+            {
+                "name": "Cognizant",
+                "url": "https://careers.cognizant.com/india-en/"
+            },
+            {
+                "name": "IBM",
+                "url": "https://www.ibm.com/careers/search?field_keyword_05[0]=India"
+            },
+            {
+                "name": "Huron (Workday; API /wday/cxs/huron/huroncareers/jobs searchText India)",
+                "url": "https://huron.wd1.myworkdayjobs.com/en-US/huroncareers"
+            },
+            {
+                "name": "Thomson Reuters",
+                "url": "https://thomsonreuters.wd5.myworkdayjobs.com/External_Career_Site?q=India"
+            },
+            {
+                "name": "Marvell",
+                "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers"
+            },
+            {
+                "name": "Arctic Wolf",
+                "url": "https://arcticwolf.wd1.myworkdayjobs.com/External"
+            },
+            {
+                "name": "JLL (Workday CXS jll/jllcareers)",
+                "url": "https://jll.wd1.myworkdayjobs.com/jllcareers?q=Bengaluru"
+            },
+            {
+                "name": "PwC India (Workday CXS pwc/Global_Experienced_Careers)",
+                "url": "https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers?q=India"
+            },
+            {
+                "name": "Eurofins IT Solutions (SmartRecruiters API Eurofins, India)",
+                "url": "https://jobs.smartrecruiters.com/Eurofins"
+            },
+            {
+                "name": "PhonePe (SmartRecruiters PHONEPELIMITED)",
+                "url": "https://jobs.smartrecruiters.com/PHONEPELIMITED"
+            }
+        ]
+    }
+}

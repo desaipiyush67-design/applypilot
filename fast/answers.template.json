@@ -1,0 +1,287 @@
+{
+ "_doc": "Rendered into answers.json by `npm run setup` ({{x}} = config/profile.json field). Matched top-down by question-label regex (case-insensitive). a = text answer, n = numeric answer, opt = regex to pick a dropdown/radio option, tick = tick if REQUIRED, never = never tick/fill (optional marketing/diversity), pending = stop and hand to you, reqOnly = answer only when REQUIRED, diversity = only when REQUIRED. Add your own rules at the top.",
+ "rules": [
+  {
+   "q": "nda.{0,60}(typing|type) your full name|indicate your agreement.{0,40}typing",
+   "a": "{{fullName}}"
+  },
+  {
+   "q": "expected fixed ctc|expected (ctc|salary)",
+   "a": "{{expectedCtcText}}"
+  },
+  {
+   "q": "located in one of the following countries|sanctioned (countries|regions)|belarus, cuba",
+   "a": "No",
+   "opt": "^no"
+  },
+  {
+   "q": "video|loom|youtube|vocaroo|audio (intro|recording)|record (a|yourself)",
+   "pending": "video/audio required"
+  },
+  {
+   "q": "have you (previously )?applied (for this role|to .* before)|applied for this role .* last d+ months",
+   "a": "No",
+   "opt": "^no"
+  },
+  {
+   "q": "take[- ]?home|assignment|coding (challenge|test|exercise)|puzzle|case study",
+   "pending": "take-home/assignment"
+  },
+  {
+   "q": "marketing|newsletter|talent (community|network|pool)|future (job )?(opportunities|openings|roles)|keep me (updated|informed)|job alerts|sms|whatsapp",
+   "never": true
+  },
+  {
+   "q": "^(?!.*transgender).*\\b(gender|sex)\\b",
+   "a": "{{gender}}",
+   "opt": "^{{gender}}\\b",
+   "diversity": true
+  },
+  {
+   "q": "pronoun|race|ethnic|hispanic|latino|veteran|sexual orientation|transgender|lgbt|religion|caste",
+   "a": "Decline to self-identify",
+   "opt": "decline|prefer not|do not wish|don.t wish|not to (say|disclose)|choose not|^male$|^man$",
+   "diversity": true
+  },
+  {
+   "q": "disabilit",
+   "a": "I do not wish to answer",
+   "opt": "do not wish|don.t wish|prefer not|decline|choose not|no,? i (do not|don.t) have",
+   "diversity": true
+  },
+  {
+   "q": "^(legal )?first name|given name|preferred (first )?name",
+   "a": "{{firstName}}"
+  },
+  {
+   "q": "^(legal )?last name|surname|family name",
+   "a": "{{lastName}}"
+  },
+  {
+   "q": "full name|^name\\b|^your name|legal name",
+   "a": "{{fullName}}"
+  },
+  {
+   "q": "e-?mail",
+   "a": "{{email}}"
+  },
+  {
+   "q": "phone|mobile|contact number|whatsapp number",
+   "a": "{{phoneIntl}}"
+  },
+  {
+   "q": "linkedin",
+   "a": "{{linkedin}}"
+  },
+  {
+   "q": "github|portfolio|website|personal (site|url)|other (links?|url)",
+   "a": "{{github}}"
+  },
+  {
+   "q": "currency",
+   "a": "{{currency}}",
+   "opt": "inr|indian rupee|₹"
+  },
+  {
+   "q": "current (annual )?(ctc|salary|compensation|pay|base)|present (ctc|salary)|current fixed|cctc",
+   "a": "{{currentCtcText}}",
+   "n": "{{currentCtc}}",
+   "opt": "{{currentCtcOpt}}"
+  },
+  {
+   "q": "expected (annual )?(ctc|salary|compensation|pay)|salary expectation|desired (salary|compensation|pay)|compensation expectation|expected base",
+   "a": "{{expectedCtcText}}",
+   "n": "{{expectedCtc}}",
+   "opt": "{{expectedCtcOpt}}"
+  },
+  {
+   "q": "serving (your )?notice|last working day",
+   "a": "Not currently serving notice; notice period is {{noticeText}}"
+  },
+  {
+   "q": "notice period|how soon (can )?you (can )?(join|start)|when can you (join|start)|earliest (start|joining)|availability to (start|join)|start date|joining date",
+   "a": "{{noticeText}}",
+   "n": "{{noticeDays}}",
+   "opt": "15|immediate|less than (15|30|1 month)|within (15|30)|2 weeks|0-15|0 ?- ?30|serving"
+  },
+  {
+   "q": "(years?|yrs?).{0,30}(experience|exp)|experience.{0,30}(years?|yrs?)|how much (professional |work )?experience|total experience|relevant experience|work experience",
+   "a": "{{experienceText}}",
+   "n": "{{experienceYears}}",
+   "opt": "less than 1|0 ?- ?1\\b|0 ?to ?1\\b|under 1|< ?1|^0|fresher|^1 ?(year|yr)|^1\\b|0 ?- ?[2-9]",
+   "reqOnly": true
+  },
+  {
+   "q": "require.{0,40}sponsor|sponsorship|visa (support|status)|need a visa",
+   "a": "No",
+   "opt": "^no"
+  },
+  {
+   "q": "(legally )?(authori[sz]ed|eligible|permit(ted)?|right) to work|work (authori[sz]ation|permit)",
+   "a": "Yes",
+   "opt": "^yes"
+  },
+  {
+   "q": "(currently )?(based|located|reside|residing|living) in india|india.{0,20}(based|resident)",
+   "a": "Yes",
+   "opt": "^yes"
+  },
+  {
+   "q": "relocat",
+   "a": "Yes",
+   "opt": "^yes"
+  },
+  {
+   "q": "(work|commute).{0,30}(office|on-?site|hybrid)|in[- ]office|on-?site|hybrid",
+   "a": "Yes",
+   "opt": "^yes"
+  },
+  {
+   "q": "shift|night|weekend|rotational|us hours",
+   "a": "Yes",
+   "opt": "^yes"
+  },
+  {
+   "q": "travel",
+   "a": "Yes",
+   "opt": "^yes"
+  },
+  {
+   "q": "18 years|over the age|of legal age|at least 18",
+   "a": "Yes",
+   "opt": "^yes"
+  },
+  {
+   "q": "(ever|previously|currently|before) (been )?(work|employ)|former employee|worked (for|at) (us|our)|current employee",
+   "a": "No",
+   "opt": "^no"
+  },
+  {
+   "q": "relative|family member|friend.{0,40}(work|employ)|conflict of interest|government official|public official|competing business",
+   "a": "No",
+   "opt": "^no"
+  },
+  {
+   "q": "non-?compete|non-?solicit|confidentiality (agreement|obligation)|restrictive covenant|employment agreements?|post-employment|restrictions? (with|from) (your|a|any) (current|former|previous)",
+   "a": "No",
+   "opt": "^no"
+  },
+  {
+   "q": "criminal|convicted|background check",
+   "a": "Yes, I consent to a background check",
+   "opt": "^yes|consent|agree"
+  },
+  {
+   "q": "how did you (hear|find|learn|come)|hear about|where did you (see|find)|^source$|lead source|referr(al|ed) (source|by)",
+   "a": "LinkedIn",
+   "opt": "linkedin|job board|online|social|website|other"
+  },
+  {
+   "q": "who referred|referral name|referred by",
+   "a": "NA"
+  },
+  {
+   "q": "(current|most recent|present|latest|last) (employer|company|organi[sz]ation|payroll)|payroll company|^company$|^org",
+   "a": "{{currentEmployer}}"
+  },
+  {
+   "q": "(current|most recent|present|latest) (job )?(title|role|designation|position)|^title$",
+   "a": "{{currentTitle}}"
+  },
+  {
+   "q": "school|university|college|institution",
+   "a": "{{school}}",
+   "opt": "{{schoolSearch}}|^other"
+  },
+  {
+   "q": "degree|qualification|education level|highest education|education",
+   "a": "{{degree}}",
+   "opt": "bachelor|b\\.?e\\b|b\\.?tech|undergrad"
+  },
+  {
+   "q": "discipline|major|field of study|specialization|branch",
+   "a": "{{discipline}}",
+   "opt": "computer science|computer engineering|information"
+  },
+  {
+   "q": "graduat.{0,20}(year|date)|year of (graduation|passing|completion)|passing year|batch",
+   "a": "{{graduationYear}}",
+   "n": "{{graduationYear}}",
+   "opt": "{{graduationYear}}"
+  },
+  {
+   "q": "backlog|arrears|kt\\b|supplementar",
+   "a": "No",
+   "n": "0",
+   "opt": "^no|^0|none"
+  },
+  {
+   "q": "(10th|class x\\b|sslc|ssc|12th|class xii|puc|hsc|intermediate).{0,40}(percent|marks|score|%|grade)",
+   "a": "{{schoolPercent}}%",
+   "n": "{{schoolPercent}}"
+  },
+  {
+   "q": "cgpa|\\bgpa\\b|grade point|graduation (score|grade)",
+   "a": "{{cgpa}}",
+   "n": "{{cgpa}}"
+  },
+  {
+   "q": "date of birth|\\bdob\\b|birth ?date",
+   "a": "{{dob}}"
+  },
+  {
+   "q": "nationality|citizenship|citizen",
+   "a": "{{nationality}}",
+   "opt": "{{country}}"
+  },
+  {
+   "q": "pin ?code|postal|zip",
+   "a": "{{pincode}}"
+  },
+  {
+   "q": "\\bstate\\b|province",
+   "a": "{{state}}",
+   "opt": "{{state}}|^n/?a$|not applicable|^other|outside"
+  },
+  {
+   "q": "country",
+   "a": "{{country}}",
+   "opt": "^{{country}}$|^{{country}}\\b(?!.*ocean)"
+  },
+  {
+   "q": "address|street",
+   "a": "{{address}}"
+  },
+  {
+   "q": "preferred (job |work )?(location|city)|location preference|which (city|location)",
+   "a": "{{city}}",
+   "opt": "{{cityRe}}"
+  },
+  {
+   "q": "immediate(ly)? (join|available)|join immediately",
+   "a": "Yes, within {{noticeDays}} days",
+   "opt": "^yes|15"
+  },
+  {
+   "q": "(current )?(location|city)|where are you (currently )?(based|located)",
+   "a": "{{city}}, {{state}}, {{country}}",
+   "opt": "{{cityRe}}"
+  },
+  {
+   "q": "english|language proficiency",
+   "a": "Fluent",
+   "opt": "fluent|native|professional|advanced|full"
+  },
+  {
+   "q": "interest level|how interested",
+   "a": "High",
+   "opt": "high|very"
+  },
+  {
+   "q": "privacy|consent|i agree|i confirm|have read|i hereby|i declare|agree to|acknowledge|terms|data (processing|protection)|gdpr|certify|attest|accurate|true and (correct|complete)|ai (disclaimer|policy|recruit)",
+   "a": "Yes",
+   "opt": "^yes|agree|acknowledge|consent|confirm|i understand|accept",
+   "tick": true
+  }
+ ]
+}
